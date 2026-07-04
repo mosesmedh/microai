@@ -1,6 +1,7 @@
 let productsHTML = ''
 
 products.forEach((product) => {
+    //loop through product to pull info
     productsHTML += `<div class="product-container">
         <div class="product-image-container">
           <img class="product-image" src="${product.image}">
@@ -50,13 +51,16 @@ products.forEach((product) => {
       </div>`
 })
 
+//load product in DOM using js
 document.querySelector('.js-products-grid').innerHTML = productsHTML
 
+//add to cart logic
 document.querySelectorAll('.js-add-to-cart')
     .forEach((button) => {
         button.addEventListener('click', () => {
             const productId = button.dataset.productId
 
+            //check if product already exist in cart
             let matchingItem
 
             cart.forEach((item) => {
@@ -65,6 +69,7 @@ document.querySelectorAll('.js-add-to-cart')
                 }
             })
 
+            //if product exist in cart increase the quantity else add it to cart
             if (matchingItem) {
                 matchingItem.quantity += 1
             } else {
@@ -74,6 +79,15 @@ document.querySelectorAll('.js-add-to-cart')
                 })
             }
 
-            console.log(cart)
+            //update overall cart quantity
+            let cartQuantity = 0
+
+            cart.forEach((item) => {
+                cartQuantity += item.quantity
+            })
+
+            //update cart quantity in the DOM
+            document.querySelector('.js-cart-quantity')
+                .innerHTML = cartQuantity
         })
     })
