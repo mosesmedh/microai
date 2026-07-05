@@ -1,3 +1,6 @@
+import { cart, addToCart } from '../data/cart.js'
+import { products } from '../data/products.js'
+
 let productsHTML = ''
 
 products.forEach((product) => {
@@ -54,40 +57,26 @@ products.forEach((product) => {
 //load product in DOM using js
 document.querySelector('.js-products-grid').innerHTML = productsHTML
 
-//add to cart logic
+
+function updateCartQuantity() {
+    //update overall cart quantity
+    let cartQuantity = 0
+
+    cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity
+    })
+
+    //update cart quantity in the DOM
+    document.querySelector('.js-cart-quantity')
+        .innerHTML = cartQuantity
+}
+
+
 document.querySelectorAll('.js-add-to-cart')
     .forEach((button) => {
         button.addEventListener('click', () => {
             const productId = button.dataset.productId
-
-            //check if product already exist in cart
-            let matchingItem
-
-            cart.forEach((item) => {
-                if (productId === item.productId) {
-                    matchingItem = item
-                }
-            })
-
-            //if product exist in cart increase the quantity else add it to cart
-            if (matchingItem) {
-                matchingItem.quantity += 1
-            } else {
-                cart.push({
-                    productId: productId,
-                    quantity: 1
-                })
-            }
-
-            //update overall cart quantity
-            let cartQuantity = 0
-
-            cart.forEach((item) => {
-                cartQuantity += item.quantity
-            })
-
-            //update cart quantity in the DOM
-            document.querySelector('.js-cart-quantity')
-                .innerHTML = cartQuantity
+            addToCart(productId)
+            updateCartQuantity()
         })
     })
